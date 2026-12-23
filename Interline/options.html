@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Interline · 设置</title>
+    <link rel="stylesheet" href="ui.css" />
+    <script defer src="options.js"></script>
+  </head>
+  <body class="options">
+    <template id="provider-icons">
+      <svg class="openai" viewBox="0 0 32 32" aria-hidden="true">
+        <g stroke-width="2.15">
+          <path transform="rotate(0 16 16)" d="M11.1 18.9V9.4l6.7-3.88A6.6 6.6 0 0 1 27.7 12" />
+          <path transform="rotate(60 16 16)" d="M11.1 18.9V9.4l6.7-3.88A6.6 6.6 0 0 1 27.7 12" />
+          <path transform="rotate(120 16 16)" d="M11.1 18.9V9.4l6.7-3.88A6.6 6.6 0 0 1 27.7 12" />
+          <path transform="rotate(180 16 16)" d="M11.1 18.9V9.4l6.7-3.88A6.6 6.6 0 0 1 27.7 12" />
+          <path transform="rotate(240 16 16)" d="M11.1 18.9V9.4l6.7-3.88A6.6 6.6 0 0 1 27.7 12" />
+          <path transform="rotate(300 16 16)" d="M11.1 18.9V9.4l6.7-3.88A6.6 6.6 0 0 1 27.7 12" />
+        </g>
+      </svg>
+      <svg class="gemini" viewBox="0 0 32 32" aria-hidden="true">
+        <defs>
+          <linearGradient id="spectrum" x1="0" y1="0" x2=".9" y2="1">
+            <stop stop-color="#ed5942" />
+            <stop offset=".21" stop-color="#ffb800" />
+            <stop offset=".4" stop-color="#24b576" />
+            <stop offset=".56" stop-color="#348bee" />
+            <stop offset="1" stop-color="#6653f1" />
+          </linearGradient>
+        </defs>
+        <path
+          fill="url(#spectrum)"
+          stroke="none"
+          d="M16 0C17.5 9 23 14.5 32 16 23 17.5 17.5 23 16 32 14.5 23 9 17.5 0 16 9 14.5 14.5 9 16 0Z"
+        />
+      </svg>
+      <svg class="eye" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z" />
+        <circle cx="12" cy="12" r="3" />
+        <path class="slash" d="M3 3l18 18" />
+      </svg>
+      <svg class="refresh" viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M20 10a8 8 0 0 0-14-4L3 9m0-5v5h5m-4 5a8 8 0 0 0 14 4l3-3m0 5v-5h-5" />
+      </svg>
+    </template>
+    <div class="layout">
+      <aside>
+        <h1><img src="48.png" alt="" />Interline</h1>
+        <nav aria-label="设置分区">
+          <button data-tab="general" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M3 5h12M9 3v2M5 8c1 4 4 7 7 8M13 5c-1 6-5 10-10 12m9 4 5-12 5 12m-8-4h6" /></svg
+            >翻译服务
+          </button>
+          <button data-tab="writing">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M6 4h12q3 0 3 3v8q0 3-3 3h-8l-6 4v-5q-1-1-1-3V7q0-3 3-3ZM8 9h8M8 13h5" /></svg
+            >提示词
+          </button>
+          <button data-tab="reading">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M2 19 8 5l6 14 M4 15h8 M22 19v-8 M22 15a3.5 4 0 1 0 0 .1" /></svg
+            >阅读样式
+          </button>
+          <button data-tab="sub">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <rect x="2" y="5" width="20" height="14" rx="3" />
+              <path d="M6 15h4 M13 15h5 M6 11h2 M11 11h7" /></svg
+            >视频字幕
+          </button>
+          <button data-tab="data">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path
+                d="M4 6a8 3 0 1 0 16 0 8 3 0 1 0-16 0 M4 6v12c0 4 16 4 16 0V6 M4 12c0 4 16 4 16 0"
+              /></svg
+            >本地数据
+          </button>
+        </nav>
+      </aside>
+      <main>
+        <header class="topbar">
+          <h2 id="heading">翻译服务</h2>
+          <span id="feedback" role="status"></span>
+          <button class="primary" id="save">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 12 5 5L20 6" /></svg>保存设置
+          </button>
+        </header>
+        <section id="general">
+          <p>输入密钥后可获取更多模型。推理强度设为「自动」时，优先使用最低档位。</p>
+          <div id="providers" class="panel"></div>
+          <div class="panel defaults">
+            <h3>翻译偏好</h3>
+            <div class="preferences">
+              <label>当前服务<select id="service"></select></label>
+              <label>目标语言<select id="target"></select></label>
+              <label
+                >默认范围<select id="scope">
+                  <option value="full">全页</option>
+                  <option value="article">仅正文</option>
+                </select></label
+              >
+              <label
+                >显示模式<select id="mode">
+                  <option value="both">双语对照</option>
+                  <option value="only">只看译文</option>
+                </select></label
+              >
+            </div>
+            <div class="parallel">
+              <div>
+                <label for="concurrency" id="rateLabel">起始并发批次</label>
+                <p id="rateHint">优先翻译可见段落，滚动后优先处理新视野内的内容。</p>
+              </div>
+              <select id="concurrency" aria-describedby="rateHint"></select>
+            </div>
+            <label class="toggle">
+              <span>自适应并发<small id="adaptiveHint"></small></span>
+              <input type="checkbox" id="adaptive" />
+            </label>
+          </div>
+          <div class="note">
+            <svg viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M12 3 4 6v6c0 4 4 8 8 10 4-2 8-6 8-10V6z M9 12l2 2 4-5" />
+            </svg>
+            <div>
+              所选服务会收到待译文字、提示词和已启用的上下文，可能产生费用。<br />密钥加密保存在当前
+              Chrome 用户配置中，重启或重载后仍可用。能使用此配置的人也能查看密钥。
+            </div>
+          </div>
+        </section>
+        <section id="writing" hidden>
+          <p>保存后使用当前模板。扩展会自动处理片段编号和输出格式。</p>
+          <div class="panel">
+            <div class="row template-row">
+              <label>当前模板<select id="prompt"></select></label>
+              <button id="copy">另存为新模板</button>
+            </div>
+            <label>模板名称<input id="name" maxlength="40" /></label>
+            <label>翻译要求<textarea id="text" rows="8" maxlength="3000"></textarea></label>
+            <label class="toggle"
+              ><span>附带上一段文字作为参考<small>最多 300 个字符</small></span
+              ><input id="context" type="checkbox"
+            /></label>
+          </div>
+        </section>
+        <section id="reading" hidden>
+          <p>预览双语对照效果。保存后，新样式会在下次翻译时生效。</p>
+          <div class="panel preview">
+            <div id="source">We read to know we are not alone.</div>
+            <div id="sample">阅读让我们知道，自己并不孤单。</div>
+            <div id="source2">Ian closed the book.</div>
+            <div id="sample2">Ian 合上了书。</div>
+          </div>
+          <div class="panel grid" id="style"></div>
+        </section>
+        <section id="sub" hidden>
+          <p>在 YouTube 视频页打开播放器的字幕，再通过扩展启用双语字幕。</p>
+          <div class="panel preview movie">
+            <div id="cue">下一站，我们去海边。</div>
+            Next stop, the seaside.
+          </div>
+          <div class="panel grid" id="caption"></div>
+        </section>
+        <section id="data" hidden>
+          <p>译文保存在这台设备上，可能包含私密内容。</p>
+          <div class="panel">
+            <h3>译文缓存</h3>
+            <div class="parallel">
+              <div>
+                <label for="days">缓存保留天数</label>
+                <p id="daysHelp">最多保留 365 天，设为 0 可关闭缓存。</p>
+              </div>
+              <div class="unit" data-unit="天">
+                <input type="number" id="days" min="0" max="365" aria-describedby="daysHelp" />
+              </div>
+            </div>
+            <button id="clear">清空译文缓存</button>
+          </div>
+          <div class="panel">
+            <h3>配置文件</h3>
+            <p>导出已保存的偏好，不含密钥、缓存或任务状态。导入通过校验后会替换当前偏好。</p>
+            <div class="pair">
+              <button id="export">导出 JSON</button><button id="import">导入 JSON</button>
+              <input type="file" accept=".json" id="file" hidden />
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </body>
+</html>

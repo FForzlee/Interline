@@ -1,0 +1,21 @@
+{
+  "name": "interline",
+  "private": true,
+  "version": "1.5.0",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs",
+    "test": "npm run build && node --test tests/*.test.mjs",
+    "chrome": "node tests/chrome.mjs",
+    "article": "node tests/article.mjs",
+    "persistence": "node tests/persistence.mjs",
+    "speed": "node tests/speed.mjs",
+    "options": "node tests/options.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2",
+    "fflate": "0.8.4",
+    "playwright-core": "1.66.1",
+    "prettier": "3.10.3"
+  }
+}

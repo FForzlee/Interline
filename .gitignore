@@ -1,0 +1,7 @@
+node_modules/
+test-results/
+Codex-网页翻译插件开发提示词.md
+.env
+.env.*
+*.pem
+*.key

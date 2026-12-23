@@ -1,0 +1,53 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <title>Interline</title>
+    <link rel="stylesheet" href="ui.css" />
+    <script defer src="popup.js"></script>
+  </head>
+  <body class="popup">
+    <header>
+      <h1><img src="48.png" alt="" />Interline</h1>
+      <button class="quiet" id="settings">设置 ↗</button>
+    </header>
+    <p id="notice" role="alert" hidden></p>
+    <section id="guide" hidden>
+      <h2>先连接翻译服务</h2>
+      <p>在设置中输入 API 密钥，选择服务和模型后保存。网页内容只在你主动翻译时发送。</p>
+      <button class="primary" id="setup">打开设置</button>
+    </section>
+    <main id="controls" hidden>
+      <div class="pair">
+        <label>翻译服务<select id="service"></select></label
+        ><label>目标语言<select id="target"></select></label>
+      </div>
+      <div class="row">
+        <span>翻译范围</span>
+        <div class="segment" id="scope">
+          <button data-value="full">全页</button><button data-value="article">仅正文</button>
+        </div>
+      </div>
+      <div class="row">
+        <span>显示模式</span>
+        <div class="segment" id="mode">
+          <button data-value="both">双语对照</button><button data-value="only">只看译文</button>
+        </div>
+      </div>
+      <button class="primary" id="page">翻译此页</button>
+      <section id="progress" hidden>
+        <div class="row"><strong id="state"></strong><span id="count"></span></div>
+        <progress max="1" value="0"></progress>
+        <div id="throughput" hidden></div>
+        <div class="pair"><button id="pause">暂停</button><button id="cancel">取消任务</button></div>
+      </section>
+      <button id="restore" hidden>恢复原文</button>
+      <hr />
+      <label class="toggle">启用划词翻译<input type="checkbox" id="selection" /></label>
+      <label class="toggle" id="video" hidden
+        >YouTube 双语字幕<input type="checkbox" id="caption"
+      /></label>
+      <p id="captionState" role="status" hidden></p>
+    </main>
+  </body>
+</html>
